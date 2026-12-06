@@ -1,5 +1,5 @@
-// Service worker minimo: tiene in cache la pagina e le icone, così l'app si apre anche con rete lenta.
-const CACHE = "irons-v1";
+// Service worker: pagina e icone in cache; i dati (data/app.json) sempre dalla rete, con la copia in cache se manca la rete.
+const CACHE = "irons-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/favicon-32.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });

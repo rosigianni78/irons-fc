@@ -4,49 +4,283 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IRONS FC</title>
-<meta name="theme-color" content="#141619">
-<meta name="description" content="IRONS FC · Piombino: apre la dashboard del fantacalcio.">
+<meta name="theme-color" content="#0f1113">
+<meta name="description" content="IRONS FC · Piombino: formazione, classifica e rosa del fantacalcio.">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-  :root { --bg: #141619; --fg: #ffffff; --muted: #a9b1ba; --red: #d81e27; --gold: #e8b51f; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: grid; place-items: center; text-align: center;
-    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  main { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 420px; }
-  img { width: min(62vw, 260px); height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
-  h1 { margin: 0; font-size: 30px; letter-spacing: .08em; }
-  p { margin: 0; color: var(--muted); line-height: 1.5; }
-  a.btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 12px; border-bottom: 3px solid var(--gold); }
-  a.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .small { font-size: 13px; }
-  .small a { color: var(--gold); }
-  [hidden] { display: none !important; }
+/* App IRONS FC: acciaio scuro del logo, rosso della croce, oro dei bordini; barra in basso come un'app nativa */
+:root { --bg: #0f1113; --panel: #181b1f; --panel2: #20242a; --line: #2a2f36; --fg: #f2f4f6; --muted: #9aa3ad;
+  --red: #d81e27; --gold: #e8b51f; --ok: #3fb37f; --warn: #e3a422; --bad: #e5484d; --grass1: #2f7d4e; --grass2: #296f45;
+  --safe-b: env(safe-area-inset-bottom, 0px); color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; }
+body { padding-bottom: calc(68px + var(--safe-b)); }
+header { position: sticky; top: 0; z-index: 5; background: rgba(15,17,19,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; }
+header img { width: 40px; height: 40px; }
+header .t { display: flex; flex-direction: column; min-width: 0; }
+header b { font-size: 17px; letter-spacing: .06em; }
+header small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+main { padding: 14px max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left)); max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+section[hidden] { display: none !important; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+h2::before { content: ""; width: 4px; height: 13px; border-radius: 2px; background: linear-gradient(var(--red) 65%, var(--gold) 65%); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: var(--panel2); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.kpi b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conferma { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
+  border-radius: 14px; padding: 15px; font-size: 16px; border-bottom: 3px solid var(--gold); }
+.nota { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 8px 2px 0; }
+.pitch { border-radius: 14px; padding: 14px 6px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden;
+  background: repeating-linear-gradient(180deg, var(--grass1) 0 46px, var(--grass2) 46px 92px); box-shadow: inset 0 0 0 2px rgba(255,255,255,.45); }
+.pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid rgba(255,255,255,.45); }
+.pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 2px solid rgba(255,255,255,.45); border-radius: 50%; }
+.line { display: flex; justify-content: space-evenly; gap: 4px; position: relative; z-index: 1; }
+.chip { flex: 1 1 0; max-width: 92px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+.chip .nm { background: rgba(255,255,255,.96); color: #15181c; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 5px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip .ev { font-size: 11px; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0,0,0,.6); display: flex; gap: 4px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.av { position: relative; width: 46px; height: 58px; display: flex; align-items: flex-end; justify-content: center; }
+.av img.f { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.av .ini { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; box-shadow: 0 0 0 2px #fff; }
+.av img.lg { position: absolute; right: -5px; bottom: -2px; width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 0 1.5px #fff); }
+.av.sm { width: 34px; height: 42px; } .av.sm .ini { width: 30px; height: 30px; font-size: 11px; } .av.sm img.lg { width: 15px; height: 15px; right: -4px; }
+.R-P { background: #c98a1b; } .R-D { background: #2f8f5b; } .R-C { background: #2d6fc4; } .R-A { background: #c9443b; }
+.ruolo { display: inline-grid; place-items: center; width: 22px; height: 18px; border-radius: 5px; font-size: 11px; font-weight: 800; color: #fff; flex: none; }
+.list { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--line); cursor: pointer; min-width: 0; }
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.row .grow b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .grow small { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.row .grow small img { width: 14px; height: 14px; object-fit: contain; }
+.num { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+.num small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+.pill { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: rgba(63,179,127,.14); } .p-warn { color: var(--warn); background: rgba(227,164,34,.15); } .p-bad { color: var(--bad); background: rgba(229,72,77,.15); }
+.alert { background: rgba(216,30,39,.14); border: 1px solid rgba(216,30,39,.4); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 6px 4px; }
+td { padding: 9px 4px; border-top: 1px solid var(--line); }
+td.n, th.n { text-align: right; }
+tr.me td { background: rgba(216,30,39,.16); } tr.me td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+.esiti { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
+.esito { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; color: #fff; position: relative; font-size: 13px; }
+.esito small { position: absolute; bottom: -14px; font-size: 10px; color: var(--muted); font-weight: 500; }
+.esito.V { background: var(--ok); } .esito.N { background: #6b7580; } .esito.P { background: var(--bad); }
+.seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 6px; }
+.seg button { flex: none; font: inherit; font-size: 14px; background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+select { width: 100%; font: inherit; font-size: 16px; background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+.prof { display: flex; gap: 14px; align-items: center; margin: 12px 0; }
+.prof .av { width: 70px; height: 88px; } .prof .av .ini { width: 64px; height: 64px; font-size: 20px; }
+.prof b { font-size: 20px; } .prof small { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; }
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: rgba(20,22,25,.97); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + var(--safe-b)) max(6px, env(safe-area-inset-left)); }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 11.5px; padding: 6px 0; border-radius: 10px; }
+nav.tabs a svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabs a[aria-current="page"] { color: #fff; } nav.tabs a[aria-current="page"] svg { stroke: var(--gold); }
+.vuoto { color: var(--muted); text-align: center; padding: 30px 10px; }
+@media (min-width: 560px) { .chip { max-width: 110px; } .av { width: 54px; height: 68px; } }
 </style>
 </head>
 <body>
+<header>
+  <img src="icons/icon-192.png" alt="" width="40" height="40">
+  <div class="t"><b>IRONS FC</b><small id="sotto">Piombino</small></div>
+</header>
+
 <main>
-  <img src="icons/icon-512.png" alt="Stemma IRONS FC" width="512" height="512">
-  <h1>IRONS FC</h1>
-  <p id="stato">Apro la dashboard…</p>
-  <a class="btn" id="apri" href="https://claude.ai/artifact/SAAob6vskHCxzddpSKWw2u">Apri la dashboard</a>
-  <p class="small" id="installa" hidden>Per averla come app: menu ⋮ di Chrome → <b>Installa app</b> (o "Aggiungi a schermata Home").</p>
-  <p class="small"><a href="https://claude.ai/artifact/2fqeXA38mbySUXfaxcPgNo">Stemma</a></p>
+  <section id="formazione" aria-label="Formazione">
+    <div class="card">
+      <div class="kpis" id="kpis"></div>
+      <div style="margin-top:12px"><a class="conferma" id="conferma" href="https://claude.ai/artifact/SAAob6vskHCxzddpSKWw2u" target="_blank" rel="noopener">✅ Conferma la formazione</a></div>
+      <p class="nota" id="nota-conf">Apre la dashboard di Claude per il tuo sì. L'allenatore la inserisce sul sito della lega.</p>
+    </div>
+    <div class="card"><h2>In campo</h2><div class="pitch" id="campo"></div><div id="rischio"></div></div>
+    <div class="card"><h2>Panchina, in ordine</h2><div class="list" id="panca"></div></div>
+  </section>
+
+  <section id="classifica" aria-label="Classifica" hidden>
+    <div class="card"><h2>Ultimi risultati</h2><div class="esiti" id="esiti"></div></div>
+    <div class="card"><h2>Classifica</h2><table><thead><tr><th>#</th><th>Squadra</th><th class="n">Pt</th><th class="n">FP</th><th class="n">±</th></tr></thead><tbody id="tab-cl"></tbody></table>
+      <p class="nota">Le altre squadre compaiono con le iniziali.</p></div>
+    <div class="card"><h2>Posizione di IRONS per giornata</h2><svg class="chart" id="graf-pos" viewBox="0 0 360 170" role="img" aria-label="Posizione in classifica di IRONS FC per giornata"></svg></div>
+  </section>
+
+  <section id="rosa" aria-label="Rosa" hidden>
+    <div class="card">
+      <div class="seg" id="filtro"><button aria-pressed="true" data-r="">Tutti</button><button aria-pressed="false" data-r="P">Portieri</button><button aria-pressed="false" data-r="D">Difensori</button><button aria-pressed="false" data-r="C">Centrocampisti</button><button aria-pressed="false" data-r="A">Attaccanti</button></div>
+      <div class="list" id="lista-rosa"></div>
+    </div>
+  </section>
+
+  <section id="giocatore" aria-label="Giocatore" hidden>
+    <div class="card">
+      <select id="sel" aria-label="Scegli il giocatore"></select>
+      <div id="profilo"></div>
+      <h2 style="margin-top:14px">Fantavoti per giornata</h2>
+      <svg class="chart" id="graf-voti" viewBox="0 0 360 180" role="img" aria-label="Fantavoti del giocatore per giornata"></svg>
+      <p class="nota">Barra rossa sotto il 6, grigia in campo senza voto, vuoto se non ha giocato.</p>
+    </div>
+  </section>
 </main>
+
+<nav class="tabs" aria-label="Sezioni">
+  <a href="#formazione"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/><circle cx="12" cy="12" r="2.5"/></svg>Formazione</a>
+  <a href="#classifica"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Classifica</a>
+  <a href="#rosa"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>Rosa</a>
+  <a href="#giocatore"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Giocatore</a>
+</nav>
+
 <script>
-  const DASH = "https://claude.ai/artifact/SAAob6vskHCxzddpSKWw2u";
-  const app = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  if (app) {
-    // Aperta dall'icona sulla home: vai subito alla dashboard.
-    setTimeout(() => { location.href = DASH; }, 500);
-  } else {
-    document.getElementById("stato").textContent = "Piombino · Fantacul0Magico";
-    document.getElementById("installa").hidden = false;
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const f1 = (v) => v == null ? "—" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const f2 = (v) => v == null ? "—" : Number(v).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pc = (v) => Math.round((Number(v) || 0) * 100) + "%";
+  const colP = (p) => p >= .7 ? "var(--ok)" : p >= .4 ? "var(--warn)" : "var(--bad)";
+  const pill = (s) => s === "OK" ? "p-ok" : (s === "DUBBIO" || s === "REC") ? "p-warn" : "p-bad";
+  const NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; };
+  let D = null, filtro = "", scelto = null;
+
+  const squadraDi = (g) => (D.rosa.find((r) => r.giocatore === g) || {}).squadra;
+  const logo = (sq, cls) => { const u = D.loghi[sq]; if (!u) return null; const i = el("img", cls); i.src = u; i.alt = sq; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; return i; };
+  const avatar = (g, ruolo, small) => {
+    const box = el("div", "av" + (small ? " sm" : ""));
+    const ini = el("div", "ini R-" + ruolo, String(g).replace(/[^A-Za-zÀ-ÿ ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase());
+    const u = D.foto[g];
+    if (u) { const i = el("img", "f"); i.alt = ""; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.onerror = () => i.replaceWith(ini); i.src = u; box.append(i); } else box.append(ini);
+    const lg = logo(squadraDi(g), "lg"); if (lg) box.append(lg);
+    return box;
+  };
+  const vai = (g) => { scelto = g; location.hash = "#giocatore"; };
+
+  function formazione() {
+    const p = D.prossima[0] || {};
+    $("sotto").textContent = "G" + p.giornata + " · " + p.modulo + " · dati del " + String(D.aggiornato).slice(8, 10) + "/" + String(D.aggiornato).slice(5, 7) + " " + String(D.aggiornato).slice(11);
+    const inviata = p.inviata_lega && p.inviata_lega !== "no";
+    $("kpis").replaceChildren(...[["Giornata", "G" + p.giornata, "modulo " + p.modulo], ["Punti attesi", f1(p.punti_attesi), "profilo " + String(p.profilo || "").toLowerCase()],
+      ["Sito lega", inviata ? "Inviata" : "Da inviare", Number(p.a_rischio) === 1 ? "1 a rischio" : (p.a_rischio || 0) + " a rischio"]].map(([k, v, s]) => {
+      const d = el("div", "kpi"); d.append(el("span", null, k), el("b", null, v), el("small", null, s)); return d; }));
+    $("conferma").hidden = inviata; $("nota-conf").hidden = inviata;
+    const tit = D.formazione.filter((r) => r.posto === "Titolare");
+    $("campo").replaceChildren(...["A", "C", "D", "P"].map((ru) => {
+      const l = el("div", "line");
+      tit.filter((r) => r.ruolo === ru).forEach((r) => {
+        const c = el("div", "chip"); c.tabIndex = 0;
+        const ev = el("span", "ev"); const d = el("span", "dot"); d.style.background = colP(r.prob_tit); ev.append(d, document.createTextNode(f1(r.ev)));
+        c.append(avatar(r.giocatore, r.ruolo), el("span", "nm", r.giocatore), ev);
+        c.onclick = () => vai(r.giocatore); c.onkeydown = (e) => { if (e.key === "Enter") vai(r.giocatore); };
+        l.append(c);
+      });
+      return l;
+    }));
+    $("rischio").replaceChildren(...D.rischio.map((r) => el("div", "alert", "⚠ " + r.giocatore + ": " + r.motivo + ". Alternativa " + r.alternativa + " (" + f2(r.differenza) + ")")));
+    $("panca").replaceChildren(...D.formazione.filter((r) => r.posto === "Panchina").map((r) => riga(r, r.ordine + ". " + (r.casa_fuori === "H" ? "vs " : "@ ") + r.avversario, r.status === "OK" ? pc(r.prob_tit) : r.status, r.status)));
   }
+  function riga(r, sotto, stato, status) {
+    const row = el("div", "row");
+    const g = el("div", "grow"); g.append(el("b", null, r.giocatore));
+    const s = el("small"); s.append(el("span", "ruolo R-" + r.ruolo, r.ruolo)); const lg = logo(r.avversario); if (lg) s.append(lg); s.append(document.createTextNode(sotto)); g.append(s);
+    const n = el("div", "num", f1(r.ev)); n.append(el("small", null, "EV"));
+    row.append(avatar(r.giocatore, r.ruolo, true), g, el("span", "pill " + pill(status), stato), n);
+    row.onclick = () => vai(r.giocatore);
+    return row;
+  }
+
+  function classifica() {
+    $("esiti").replaceChildren(...D.partite.map((r) => { const e = el("div", "esito " + r.esito, r.esito); e.title = "G" + r.giornata + " vs " + r.avversario + " " + r.gol_fatti + "-" + r.gol_subiti; e.append(el("small", null, "G" + r.giornata)); return e; }));
+    const g = Math.max(...D.classifica.map((r) => Number(r.giornata)));
+    const prima = new Map(D.classifica.filter((r) => Number(r.giornata) === g - 1).map((r) => [r.squadra, Number(r.posizione)]));
+    $("tab-cl").replaceChildren(...D.classifica.filter((r) => Number(r.giornata) === g).sort((a, b) => a.posizione - b.posizione).map((r) => {
+      const tr = el("tr", r.squadra === "IRONS FC" ? "me" : ""); const dv = prima.has(r.squadra) ? prima.get(r.squadra) - r.posizione : 0;
+      const t = el("td", "n", dv > 0 ? "▲" + dv : dv < 0 ? "▼" + (-dv) : "="); t.style.color = dv > 0 ? "var(--ok)" : dv < 0 ? "var(--bad)" : "var(--muted)";
+      tr.append(el("td", null, r.posizione), el("td", null, r.squadra), el("td", "n", r.punti), el("td", "n", f1(r.fantapunti)), t); return tr;
+    }));
+    const pts = D.classifica.filter((r) => r.squadra === "IRONS FC").map((r) => ({ g: Number(r.giornata), p: Number(r.posizione) })).sort((a, b) => a.g - b.g);
+    const svg = $("graf-pos"); svg.replaceChildren(); if (!pts.length) return;
+    const W = 360, H = 170, L = 26, R = 10, T = 12, B = 22, n = 12;
+    const x = (gg) => L + (pts.length < 2 ? 0 : (gg - pts[0].g) / (pts[pts.length - 1].g - pts[0].g) * (W - L - R));
+    const y = (p) => T + (p - 1) / (n - 1) * (H - T - B);
+    [1, 4, 8, 12].forEach((v) => { svg.append(svgEl("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#2a2f36" }), svgEl("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, v + "°")); });
+    pts.forEach((q, i) => { if (i % 2 === 0 || i === pts.length - 1) svg.append(svgEl("text", { x: x(q.g), y: H - 6, "text-anchor": "middle" }, "G" + q.g)); });
+    svg.append(svgEl("polyline", { points: pts.map((q) => x(q.g) + "," + y(q.p)).join(" "), fill: "none", stroke: "#d81e27", "stroke-width": 3, "stroke-linejoin": "round" }));
+    pts.forEach((q) => svg.append(svgEl("circle", { cx: x(q.g), cy: y(q.p), r: 4, fill: "#d81e27" })));
+    const u = pts[pts.length - 1]; svg.append(svgEl("text", { x: x(u.g) - 8, y: y(u.p) - 9, "text-anchor": "end", fill: "#f2f4f6", style: "fill:#f2f4f6;font-weight:700" }, u.p + "°"));
+  }
+
+  function rosa() {
+    const lista = D.rosa.filter((r) => !filtro || r.ruolo === filtro).slice().sort((a, b) => (b.ev || 0) - (a.ev || 0));
+    $("lista-rosa").replaceChildren(...lista.map((r) => {
+      const row = el("div", "row");
+      const g = el("div", "grow"); g.append(el("b", null, r.giocatore + (r.consigliato === "SI" ? " · XI" : "")));
+      const s = el("small"); s.append(el("span", "ruolo R-" + r.ruolo, r.ruolo)); const lg = logo(r.squadra); if (lg) s.append(lg);
+      s.append(document.createTextNode(r.squadra + " · FM " + f2(r.fantamedia) + " · " + r.gol + "G " + r.assist + "A")); g.append(s);
+      const n = el("div", "num", f1(r.ev)); n.append(el("small", null, "EV"));
+      row.append(avatar(r.giocatore, r.ruolo, true), g, el("span", "pill " + pill(r.status), r.status === "OK" ? pc(r.prob_tit) : r.status), n);
+      row.onclick = () => vai(r.giocatore); return row;
+    }));
+  }
+
+  function giocatore() {
+    const sel = $("sel");
+    if (!sel.options.length) {
+      D.rosa.slice().sort((a, b) => "PDCA".indexOf(a.ruolo) - "PDCA".indexOf(b.ruolo) || a.giocatore.localeCompare(b.giocatore, "it")).forEach((r) => sel.append(new Option(r.ruolo + " · " + r.giocatore, r.giocatore)));
+      sel.onchange = () => { scelto = sel.value; giocatore(); };
+    }
+    if (!scelto) scelto = (D.formazione.find((r) => r.posto === "Titolare" && r.ruolo === "A") || D.rosa[0]).giocatore;
+    sel.value = scelto;
+    const r = D.rosa.find((x) => x.giocatore === scelto); if (!r) return;
+    const prof = el("div", "prof"); const t = el("div"); t.append(el("b", null, r.giocatore));
+    const s = el("small"); s.append(el("span", "ruolo R-" + r.ruolo, r.ruolo)); const lg = logo(r.squadra); if (lg) { lg.style.width = "18px"; lg.style.height = "18px"; s.append(lg); }
+    s.append(document.createTextNode(r.squadra + " · prossima " + (r.casa_fuori === "H" ? "vs " : "@ ") + r.avversario)); t.append(s);
+    t.append(el("span", "pill " + pill(r.status), r.status + " · titolare " + pc(r.prob_tit)));
+    prof.append(avatar(r.giocatore, r.ruolo), t);
+    const st = el("div", "stats");
+    [["FM", f2(r.fantamedia)], ["Pres.", r.presenze], ["Gol", r.gol], ["Assist", r.assist]].forEach(([k, v]) => { const d = el("div", "kpi"); d.append(el("span", null, k), el("b", null, v)); st.append(d); });
+    $("profilo").replaceChildren(prof, st);
+    const gg = D.giocate.filter((x) => x.giocatore === scelto).sort((a, b) => a.giornata - b.giornata);
+    const svg = $("graf-voti"); svg.replaceChildren();
+    const maxG = Math.max(...D.giocate.map((x) => x.giornata)), W = 360, H = 180, L = 24, R = 6, T = 10, B = 22, top = 14;
+    const bw = (W - L - R) / maxG, y = (v) => T + (1 - v / top) * (H - T - B);
+    [0, 6, 10, 14].forEach((v) => { svg.append(svgEl("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 6 ? "#4a525c" : "#2a2f36", "stroke-dasharray": v === 6 ? "4 3" : "" }), svgEl("text", { x: L - 5, y: y(v) + 4, "text-anchor": "end" }, v)); });
+    for (let i = 1; i <= maxG; i++) {
+      const q = gg.find((x) => x.giornata === i), cx = L + (i - .5) * bw;
+      if (i % 2 === 1 || maxG < 10) svg.append(svgEl("text", { x: cx, y: H - 6, "text-anchor": "middle" }, i));
+      if (!q || !q.minuti) continue;
+      const v = q.voto == null ? 5 : Math.max(0, Math.min(top, Number(q.voto)));
+      svg.append(svgEl("rect", { x: cx - bw * .32, y: y(v), width: bw * .64, height: y(0) - y(v), rx: 3, fill: q.voto == null ? "#4a525c" : v >= 6 ? "#e8b51f" : "#e5484d" }));
+      if (q.voto != null) svg.append(svgEl("text", { x: cx, y: y(v) - 4, "text-anchor": "middle", style: "fill:#f2f4f6;font-size:10px" }, String(q.voto).replace(".", ",")));
+    }
+  }
+
+  const VISTE = { formazione, classifica, rosa, giocatore };
+  function mostra() {
+    const id = (location.hash || "#formazione").slice(1), v = VISTE[id] ? id : "formazione";
+    document.querySelectorAll("main > section").forEach((s) => { s.hidden = s.id !== v; });
+    document.querySelectorAll("nav.tabs a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (D) VISTE[v]();
+    window.scrollTo(0, 0);
+  }
+  $("filtro").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.r; $("filtro").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); rosa(); };
+  window.addEventListener("hashchange", mostra);
+  fetch("data/app.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { D = d; mostra(); })
+    .catch(() => { $("formazione").replaceChildren(el("div", "card vuoto", "Dati non disponibili: controlla la connessione e riapri l'app.")); mostra(); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  mostra();
+})();
 </script>
 </body>
 </html>
