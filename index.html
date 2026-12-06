@@ -35,6 +35,7 @@ header::before { content: ""; position: absolute; inset: 0; pointer-events: none
 header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--gold), var(--red)); }
 .hdr { position: relative; display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 0 auto; }
 .crest { width: 58px; height: 58px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(242,191,44,.55), 0 10px 30px rgba(224,34,43,.35); }
+.maglia { margin-left: auto; width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
 .hdr h1 { margin: 0; font-family: var(--disp); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
 .hdr h1 span { color: var(--gold); }
 .hdr small { display: block; margin-top: 5px; color: var(--muted); font-size: 12.5px; letter-spacing: .04em; }
@@ -218,6 +219,7 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
   <div class="hdr">
     <img class="crest" src="icons/icon-192.png" alt="Stemma IRONS FC" width="58" height="58">
     <div><h1>Irons <span>FC</span></h1><small id="sotto">Piombino</small></div>
+    <img class="maglia" id="maglia" alt="Maglia IRONS FC" hidden>
   </div>
 </header>
 
@@ -470,7 +472,9 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
   }
   $("filtro").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.r; $("filtro").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); rosa(); };
   window.addEventListener("hashchange", mostra);
-  fetch("data/app.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { D = d; mostra(); })
+  fetch("data/app.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { D = d;
+    const m = $("maglia"); if (d.maglia && /^https:\/\//.test(d.maglia)) { m.referrerPolicy = "no-referrer"; m.onload = () => { m.hidden = false; }; m.src = d.maglia; }
+    mostra(); })
     .catch(() => { $("formazione").replaceChildren(el("div", "card vuoto", "Dati non disponibili: controlla la connessione e riapri l'app.")); mostra(); });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   mostra();
