@@ -172,7 +172,7 @@ nav.tabs a[aria-current="page"] { color: #fff; } nav.tabs a[aria-current="page"]
     $("sotto").textContent = "G" + p.giornata + " · " + p.modulo + " · dati del " + String(D.aggiornato).slice(8, 10) + "/" + String(D.aggiornato).slice(5, 7) + " " + String(D.aggiornato).slice(11);
     const inviata = p.inviata_lega && p.inviata_lega !== "no";
     $("kpis").replaceChildren(...[["Giornata", "G" + p.giornata, "modulo " + p.modulo], ["Punti attesi", f1(p.punti_attesi), "profilo " + String(p.profilo || "").toLowerCase()],
-      ["Sito lega", inviata ? "Inviata" : "Da inviare", Number(p.a_rischio) === 1 ? "1 a rischio" : (p.a_rischio || 0) + " a rischio"]].map(([k, v, s]) => {
+      ["Sito lega", inviata ? "Inviata" : "Da fare", Number(p.a_rischio) === 1 ? "1 a rischio" : (p.a_rischio || 0) + " a rischio"]].map(([k, v, s]) => {
       const d = el("div", "kpi"); d.append(el("span", null, k), el("b", null, v), el("small", null, s)); return d; }));
     $("conferma").hidden = inviata; $("nota-conf").hidden = inviata;
     const tit = D.formazione.filter((r) => r.posto === "Titolare");
