@@ -14,6 +14,8 @@
 <style>
 /* IRONS FC — notte d'acciaio: fondo scuro come il logo, rosso della croce, oro colato degli altiforni.
    Titoli e numeri in Oswald (ospitato qui), testo nel font di sistema. Barra in basso flottante. */
+@font-face { font-family: "Cormorant"; src: url("fonts/cormorant-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("fonts/cormorant-italic-latin.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
 @font-face { font-family: "Oswald"; src: url("fonts/oswald-latin.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
 :root {
   --bg: #0b0c0e; --bg2: #121418; --card: #16191e; --card2: #1d2127; --line: rgba(255,255,255,.08); --fg: #f4f5f7; --muted: #98a1ab;
@@ -154,11 +156,57 @@ select { width: 100%; font: inherit; font-size: 16px; font-weight: 600; backgrou
 .bar-up { transform-origin: bottom; animation: crescita .7s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes crescita { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
+/* Fine partita: scheda chiara ed elegante, rosso e oro, fascia rosa della croce */
+.gior { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.gior button { flex: none; font-family: var(--disp); font-size: 15px; background: var(--card2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+.gior button.V { box-shadow: inset 0 -3px 0 var(--ok); } .gior button.P { box-shadow: inset 0 -3px 0 var(--bad); } .gior button.N { box-shadow: inset 0 -3px 0 #7d8792; }
+.gior button[aria-pressed="true"] { background: linear-gradient(135deg, var(--red), var(--red2)); color: #fff; border-color: transparent; }
+.fp { --cr: #c3202b; --oro: #a8831f; --ink: #2a2522; position: relative; overflow: hidden; border-radius: 18px; background: #fbf8f1; color: var(--ink); padding: 18px 16px 16px;
+  font-family: "Cormorant", Georgia, "Times New Roman", serif; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.fp::before { content: ""; position: absolute; top: 0; bottom: 0; left: 18%; width: 13%; background: rgba(195,32,43,.07); pointer-events: none; }
+.fp > * { position: relative; }
+.fp .top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--oro); }
+.fp .top img { width: 54px; height: 54px; }
+.fp .tit { font-size: 30px; letter-spacing: .28em; color: var(--cr); line-height: 1; white-space: nowrap; }
+.fp .it { font-style: italic; color: var(--oro); font-size: 17px; }
+.fp .score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; padding: 16px 0 12px; }
+.fp .sq { font-size: 21px; letter-spacing: .2em; line-height: 1.1; text-transform: uppercase; overflow-wrap: normal; word-break: normal; min-width: 0; }
+.fp .sq.lungo { font-size: 15px; letter-spacing: .1em; }
+.fp .sq.noi { color: var(--cr); text-align: left; } .fp .sq.loro { color: var(--oro); }
+.fp .sq small { display: block; font-style: italic; font-size: 16px; letter-spacing: 0; margin-top: 4px; }
+.fp .sq.dx { text-align: right; }
+.fp .gol { font-style: italic; font-size: 92px; line-height: .8; display: flex; align-items: baseline; gap: 6px; }
+.fp .gol .tr { font-size: 40px; color: var(--oro); }
+.fp .banda { margin: 6px -16px 16px; background: var(--cr); color: #fff; text-align: center; font-size: 30px; letter-spacing: .5em; padding: 6px 0 4px; border-top: 2px solid var(--oro); border-bottom: 2px solid var(--oro); text-indent: .5em; }
+.fp .banda.P { background: #3d3836; } .fp .banda.N { background: var(--oro); }
+.fp .corpo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 14px; align-items: end; }
+.fp .mvp { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fp .mvp .foto { width: 100%; max-width: 170px; aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+.fp .mvp .foto::before { content: ""; position: absolute; inset: 8% 10% 0; background: linear-gradient(90deg, transparent 40%, rgba(195,32,43,.85) 40%, rgba(195,32,43,.85) 60%, transparent 60%), linear-gradient(180deg, transparent 38%, rgba(195,32,43,.85) 38%, rgba(195,32,43,.85) 52%, transparent 52%), #fff; border-radius: 50% 50% 8px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.fp .mvp .foto img { position: relative; width: 92%; height: auto; image-rendering: auto; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.fp .mvp .foto .ini { position: relative; font-size: 54px; color: var(--cr); align-self: center; }
+.fp .mvp .lab { font-style: italic; color: var(--oro); font-size: 17px; border-top: 1px solid var(--oro); padding-top: 6px; width: 100%; }
+.fp .mvp .nome { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 6px; }
+.fp .mvp .nome b { font-size: 24px; letter-spacing: .14em; color: var(--cr); font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp .mvp .nome i { font-size: 44px; color: var(--cr); line-height: .8; }
+.fp .voti { width: 100%; }
+.fp .voti .h { display: flex; justify-content: space-between; font-style: italic; color: var(--oro); font-size: 17px; border-bottom: 1px solid var(--oro); padding-bottom: 3px; }
+.fp .v { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; padding: 4px 4px 3px; border-bottom: 1px solid rgba(168,131,31,.35); }
+.fp .v i { color: var(--oro); font-size: 14px; }
+.fp .v span { color: var(--cr); letter-spacing: .14em; text-transform: uppercase; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp .v b { font-style: italic; color: var(--oro); font-size: 21px; font-weight: 600; }
+.fp .v b.alto { color: var(--cr); }
+.fp .v.top { background: var(--cr); } .fp .v.top span, .fp .v.top b, .fp .v.top i { color: #fff; }
+.fp .tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+.fp .tot i { color: var(--oro); font-size: 18px; } .fp .tot b { font-style: italic; font-size: 46px; color: var(--cr); line-height: 1; }
+.fp .nb { font-style: italic; color: var(--oro); font-size: 14px; margin: 8px 0 0; text-align: center; }
+@media (max-width: 420px) { .fp .tit { font-size: 24px; letter-spacing: .2em; } .fp .gol { font-size: 74px; } .fp .sq { font-size: 17px; } .fp .banda { font-size: 24px; } .fp .v span { font-size: 15px; letter-spacing: .1em; } .fp .mvp .nome b { font-size: 19px; } .fp .mvp .nome i { font-size: 36px; } .fp .corpo { gap: 10px; } }
+
 /* Barra in basso flottante */
 nav.tabs { position: fixed; z-index: 10; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + var(--safe-b));
-  max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 22px;
+  max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 22px;
   background: rgba(22,25,30,.82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
-nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 600; padding: 7px 0 6px; border-radius: 16px; transition: background .2s, color .2s; }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10.5px; font-weight: 600; padding: 7px 0 6px; border-radius: 16px; transition: background .2s, color .2s; }
 nav.tabs a svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135deg, rgba(224,34,43,.9), rgba(158,18,25,.9)); box-shadow: inset 0 -2px 0 var(--gold); }
 .vuoto { color: var(--muted); text-align: center; padding: 30px 10px; }
@@ -202,6 +250,12 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
     <div class="card in" style="animation-delay:.16s"><h2>La nostra corsa</h2><svg class="chart" id="graf-pos" viewBox="0 0 360 180" role="img" aria-label="Posizione in classifica di IRONS FC per giornata"></svg></div>
   </section>
 
+  <section id="partite" aria-label="Fine partita" hidden>
+    <div class="card in"><h2>Le partite</h2><div class="gior" id="gior"></div></div>
+    <div class="in" style="animation-delay:.08s" id="scheda"></div>
+    <p class="nota">Per condividerla fai uno screenshot.</p>
+  </section>
+
   <section id="rosa" aria-label="Rosa" hidden>
     <div class="card in">
       <h2>La rosa</h2>
@@ -224,6 +278,7 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
 <nav class="tabs" aria-label="Sezioni">
   <a href="#formazione"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/><circle cx="12" cy="12" r="2.5"/></svg>Formazione</a>
   <a href="#classifica"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Classifica</a>
+  <a href="#partite"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/><path d="M12 3v4M21 10l-5 0M3 10h5M7 20l2.5-5M17 20l-2.5-5"/></svg>Partite</a>
   <a href="#rosa"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>Rosa</a>
   <a href="#giocatore"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Giocatore</a>
 </nav>
@@ -299,7 +354,7 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
       const t = el("td", "n", dv > 0 ? "▲" + dv : dv < 0 ? "▼" + (-dv) : "–"); t.style.color = dv > 0 ? "var(--ok)" : dv < 0 ? "var(--bad)" : "var(--muted)";
       tr.append(el("td", "pos", r.posizione), el("td", "sq", r.squadra), el("td", "n", r.punti), el("td", "n", f1(r.fantapunti)), t); return tr;
     }));
-    $("esiti").replaceChildren(...D.partite.map((r) => { const e = el("div", "esito " + r.esito, r.esito); e.title = "G" + r.giornata + " " + casa(r.casa) + " " + r.avversario + " " + r.gol_fatti + "-" + r.gol_subiti; e.append(el("small", null, "G" + r.giornata)); return e; }));
+    $("esiti").replaceChildren(...D.partite.map((r) => { const e = el("div", "esito " + r.esito, r.esito); e.style.cursor = "pointer"; e.onclick = () => { partitaG = r.giornata; location.hash = "#partite"; }; e.title = "G" + r.giornata + " " + casa(r.casa) + " " + r.avversario + " " + r.gol_fatti + "-" + r.gol_subiti; e.append(el("small", null, "G" + r.giornata)); return e; }));
     const pts = D.classifica.filter((r) => r.squadra === "IRONS FC").map((r) => ({ g: Number(r.giornata), p: Number(r.posizione) })).sort((a, b) => a.g - b.g);
     const svg = $("graf-pos"); svg.replaceChildren(); if (!pts.length) return;
     const W = 360, H = 180, L = 26, R = 14, T = 16, B = 24, n = ora.length || 12;
@@ -362,7 +417,50 @@ nav.tabs a[aria-current="page"] { color: #fff; background: linear-gradient(135de
     }
   }
 
-  const VISTE = { formazione, classifica, rosa, giocatore };
+  let partitaG = null;
+  function partite() {
+    const lista = D.partite.slice().sort((a, b) => a.giornata - b.giornata);
+    if (!lista.length) { $("scheda").replaceChildren(el("div", "card vuoto", "Nessuna partita giocata.")); return; }
+    if (partitaG == null) partitaG = lista[lista.length - 1].giornata;
+    $("gior").replaceChildren(...lista.map((r) => { const b = el("button", r.esito, "G" + r.giornata); b.setAttribute("aria-pressed", String(r.giornata === partitaG)); b.onclick = () => { partitaG = r.giornata; partite(); }; return b; }));
+    const sel = $("gior").querySelector('[aria-pressed="true"]'); if (sel) sel.scrollIntoView({ inline: "center", block: "nearest" });
+    const p = lista.find((r) => r.giornata === partitaG);
+    const casaNoi = p.casa === "C";
+    const voti = new Map(D.giocate.filter((x) => x.giornata === p.giornata).map((x) => [x.giocatore, x]));
+    const ruolo = (g) => (D.rosa.find((r) => r.giocatore === g) || {}).ruolo || "";
+    let nomi = (D.schierate || {})[String(p.giornata)], stima = false;
+    if (!nomi) { stima = true; nomi = [...voti.values()].filter((x) => x.voto != null).sort((a, b) => b.voto - a.voto).slice(0, 11).map((x) => x.giocatore); }
+    const righeV = nomi.map((g) => ({ g, r: ruolo(g), v: voti.has(g) ? voti.get(g).voto : null })).sort((a, b) => "PDCA".indexOf(a.r) - "PDCA".indexOf(b.r));
+    const mvp = righeV.filter((x) => x.v != null).sort((a, b) => b.v - a.v)[0];
+    const corto = (g) => String(g).replace(/ [A-Z]\.$/, "");
+    const num = (v) => v == null ? "s.v." : String(v).replace(".", ",");
+    const fp = el("div", "fp");
+    const top = el("div", "top"); const img = el("img"); img.src = "icons/icon-192.png"; img.alt = ""; const tt = el("div"); tt.append(el("div", "tit", "IRONS FC"), el("div", "it", "Fine partita · G" + p.giornata)); top.append(img, tt, el("div", "it", "Stagione 26/27"));
+    const sc = el("div", "score");
+    const sqDiv = (nome, fpunti, noi, dx) => { const lungo = Math.max(...String(nome).split(" ").map((w) => w.length)) > 7 || String(nome).length > 14; const d = el("div", "sq " + (noi ? "noi" : "loro") + (dx ? " dx" : "") + (lungo ? " lungo" : ""), nome); d.append(el("small", null, f1(fpunti))); return d; };
+    const golN = casaNoi ? p.gol_fatti : p.gol_subiti, golO = casaNoi ? p.gol_subiti : p.gol_fatti;
+    const gol = el("div", "gol"); const g1 = el("span", null, golN), g2 = el("span", null, golO);
+    g1.style.color = casaNoi ? "var(--cr)" : "var(--oro)"; g2.style.color = casaNoi ? "var(--oro)" : "var(--cr)"; gol.append(g1, el("span", "tr", "–"), g2);
+    sc.append(casaNoi ? sqDiv("IRONS FC", p.fantapunti, true) : sqDiv(p.avversario, p.fantapunti_avv, false), gol, casaNoi ? sqDiv(p.avversario, p.fantapunti_avv, false, true) : sqDiv("IRONS FC", p.fantapunti, true, true));
+    const banda = el("div", "banda " + p.esito, { V: "VITTORIA", N: "PAREGGIO", P: "SCONFITTA" }[p.esito] || "");
+    const corpo = el("div", "corpo");
+    const mv = el("div", "mvp");
+    if (mvp) {
+      const ft = el("div", "foto"); const u = D.foto[mvp.g]; const ini = el("span", "ini", iniziali(mvp.g));
+      if (u) { const i = el("img"); i.alt = ""; i.referrerPolicy = "no-referrer"; i.onerror = () => i.replaceWith(ini); i.src = u; ft.append(i); } else ft.append(ini);
+      const nm = el("div", "nome"); nm.append(el("b", null, corto(mvp.g)), el("i", null, num(mvp.v)));
+      mv.append(ft, el("div", "lab", "Migliore in campo"), nm);
+    }
+    const vo = el("div", "voti"); const h = el("div", "h"); h.append(el("span", null, "Fantavoti"), el("span", null, "FV")); vo.append(h);
+    righeV.forEach((x) => { const r = el("div", "v" + (mvp && x.g === mvp.g ? " top" : "")); const b = el("b", x.v != null && x.v >= 8 ? "alto" : "", num(x.v)); r.append(el("i", null, x.r), el("span", null, corto(x.g)), b); vo.append(r); });
+    const tot = el("div", "tot"); tot.append(el("i", null, "Totale"), el("b", null, f1(p.fantapunti))); vo.append(tot);
+    corpo.append(mv, vo);
+    fp.append(top, sc, banda, corpo);
+    if (stima) fp.append(el("p", "nb", "Formazione schierata non registrata per questa giornata: sono i migliori voti della rosa."));
+    $("scheda").replaceChildren(fp);
+  }
+
+  const VISTE = { formazione, classifica, partite, rosa, giocatore };
   function mostra() {
     const id = (location.hash || "#formazione").slice(1), v = VISTE[id] ? id : "formazione";
     document.querySelectorAll("main > section").forEach((s) => { s.hidden = s.id !== v; });
