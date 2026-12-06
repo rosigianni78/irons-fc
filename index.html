@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IRONS FC</title>
+<meta name="theme-color" content="#141619">
+<meta name="description" content="IRONS FC · Piombino: apre la dashboard del fantacalcio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { --bg: #141619; --fg: #ffffff; --muted: #a9b1ba; --red: #d81e27; --gold: #e8b51f; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: center; text-align: center;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  main { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 420px; }
+  img { width: min(62vw, 260px); height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  h1 { margin: 0; font-size: 30px; letter-spacing: .08em; }
+  p { margin: 0; color: var(--muted); line-height: 1.5; }
+  a.btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 12px; border-bottom: 3px solid var(--gold); }
+  a.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .small { font-size: 13px; }
+  .small a { color: var(--gold); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-512.png" alt="Stemma IRONS FC" width="512" height="512">
+  <h1>IRONS FC</h1>
+  <p id="stato">Apro la dashboard…</p>
+  <a class="btn" id="apri" href="https://claude.ai/artifact/SAAob6vskHCxzddpSKWw2u">Apri la dashboard</a>
+  <p class="small" id="installa" hidden>Per averla come app: menu ⋮ di Chrome → <b>Installa app</b> (o "Aggiungi a schermata Home").</p>
+  <p class="small"><a href="https://claude.ai/artifact/2fqeXA38mbySUXfaxcPgNo">Stemma</a></p>
+</main>
+<script>
+  const DASH = "https://claude.ai/artifact/SAAob6vskHCxzddpSKWw2u";
+  const app = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (app) {
+    // Aperta dall'icona sulla home: vai subito alla dashboard.
+    setTimeout(() => { location.href = DASH; }, 500);
+  } else {
+    document.getElementById("stato").textContent = "Piombino · Fantacul0Magico";
+    document.getElementById("installa").hidden = false;
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
